@@ -1,10 +1,11 @@
 (function () {
-  var TITLES = { reference: "背誦模式", practice: "練習模式", test: "測驗模式" };
+  var TITLES = { reference: "背誦模式", practice: "練習模式", test: "測驗模式", cases: "案例" };
 
   var views = {
     reference: document.getElementById("referenceView"),
     practice: document.getElementById("practiceView"),
-    test: document.getElementById("testView")
+    test: document.getElementById("testView"),
+    cases: document.getElementById("casesView")
   };
   var tabBtns = document.querySelectorAll(".tab-btn");
   var titleEl = document.getElementById("appTitle");
@@ -25,6 +26,7 @@
     titleEl.textContent = TITLES[name] || "";
 
     if (name === "reference" && window.BaziReferenceInit) window.BaziReferenceInit();
+    if (name === "cases" && window.BaziCasesInit) window.BaziCasesInit();
   }
 
   tabBtns.forEach(function (btn) {
